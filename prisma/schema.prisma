@@ -1,0 +1,70 @@
+// SQLite for local dev. Swap provider to "postgresql" for production.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Monastery {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  nameUk      String
+  nameRu      String?
+  nameEn      String?
+  type        String  // "athos" | "ukraine" | "world"
+  location    String
+  diocese     String?
+  description String?
+  photo       String?
+  isActive    Boolean @default(true)
+  icons       Icon[]
+  orders      Order[]
+  createdAt   DateTime @default(now())
+}
+
+model Icon {
+  id          String    @id @default(cuid())
+  monastery   Monastery @relation(fields: [monasteryId], references: [id], onDelete: Cascade)
+  monasteryId String
+  nameUk      String
+  nameRu      String?
+  nameEn      String?
+  photo       String?
+  feastDay    String?
+  orders      Order[]
+}
+
+model Order {
+  id            String    @id @default(cuid())
+  user          User?     @relation(fields: [userId], references: [id])
+  userId        String?
+  email         String
+  phone         String?
+  service       String    // "svichka" | "zapyska" | ...
+  monastery     Monastery? @relation(fields: [monasteryId], references: [id])
+  monasteryId   String?
+  icon          Icon?     @relation(fields: [iconId], references: [id])
+  iconId        String?
+  names         String    // JSON array of names
+  intentionType String    // "health" | "repose"
+  durationDays  Int?
+  comment       String?
+  status        String    @default("pending") // pending | paid | processing | completed | cancelled
+  price         Float
+  paymentMethod String?
+  paymentId     String?
+  confirmPhoto  String?
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+}

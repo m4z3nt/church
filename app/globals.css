@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #faf6ee;
+  color: #1a1a1a;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply btn bg-gold-600 text-white hover:bg-gold-700;
+}
+.btn-outline {
+  @apply btn border border-gold-600 text-gold-700 hover:bg-gold-50;
+}
+.input {
+  @apply w-full rounded-md border border-gold-600/40 bg-white px-3 py-2 text-sm focus:border-gold-600 focus:outline-none focus:ring-1 focus:ring-gold-600;
+}
+.card {
+  @apply rounded-lg border border-gold-600/20 bg-white shadow-sm;
+}
